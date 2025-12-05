@@ -24,6 +24,17 @@ def remove(tasks):
         print(num, task, end="\n\n")
     return
 
+# Функция выводит на консоль все задачи из списка с указанием порядкового номера
+def show(tasks):
+    length = len(tasks)
+    if length == 0:                             # входной контроль
+        print("Задачи отсутствуют. Выводить нечего!\n")
+        return
+    print("Список задач:")                      # приветствие
+    for i in range(length):
+        print(i + 1, tasks[i])
+    print("Задачи выведены успешно.\n") # рапорт
+
 # Функция завершает работу программы
 def end():
     print("Программа завершена успешно.")       # рапорт
@@ -41,6 +52,7 @@ print("----- TASK LIST -----",  # help-приветствие
     " Описание работы команд: ",
     "add - добавить новую задачу в конец списка",
     "remove - удалить задачу из списка по номеру",
+    "list - вывести список всех задач",
     "exit - завершить работу программы\n", sep='\n')
 
 # Реализация меню
@@ -51,6 +63,8 @@ while True:
             add(tasks)
         case "remove":
             remove(tasks)
+        case "list":
+            show(tasks)
         case "exit":
             end()
         case _:
