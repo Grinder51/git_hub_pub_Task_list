@@ -1,13 +1,20 @@
 # Функция удаляет задачу (элемент) из списка (массива) по порядковому номеру
 def remove(tasks):
     length = len(tasks)
-    if length == 0:                                                 # входной контроль
+    if length == 0:                                                             # входной контроль
         print("Задачи отсутствуют. Удалять нечего!\n")
         return
-    num = int(input(f"Введите номер задачи (от 1 до {length}): "))  # приветствие
-    task = tasks.pop(num - 1)
-    print("Следующая задача удалена успешно:")  # рапорт
-    print(num, task, end="\n\n")
+    try:
+        num = int(input(f"Введите номер задачи (от 1 до {length}): "))          # приветствие
+        if num <= 0 or num > length:
+            raise ValueError
+    except ValueError:
+        print("Ошибка ввода!")                                                  # рапорт - провал
+        print(f"Номер задачи должен быть целым числом от 1 до {length}!\n")
+    else:
+        task = tasks.pop(num - 1)
+        print("Следующая задача удалена успешно:")                              # рапорт - успех
+        print(num, task, end="\n\n")
     return
 
 
