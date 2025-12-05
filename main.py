@@ -5,6 +5,25 @@ def add(tasks):
     print("Новая задача добавлена успешно.\n")  # рапорт
     return
 
+# Функция удаляет задачу (элемент) из списка (массива) по порядковому номеру
+def remove(tasks):
+    length = len(tasks)
+    if length == 0:                                                             # входной контроль
+        print("Задачи отсутствуют. Удалять нечего!\n")
+        return
+    try:
+        num = int(input(f"Введите номер задачи (от 1 до {length}): "))          # приветствие
+        if num <= 0 or num > length:
+            raise ValueError
+    except ValueError:
+        print("Ошибка ввода!")                                                  # рапорт - провал
+        print(f"Номер задачи должен быть целым числом от 1 до {length}!\n")
+    else:
+        task = tasks.pop(num - 1)
+        print("Следующая задача удалена успешно:")                              # рапорт - успех
+        print(num, task, end="\n\n")
+    return
+
 # Функция завершает работу программы
 def end():
     print("Программа завершена успешно.")       # рапорт
@@ -21,6 +40,7 @@ tasks = []
 print("----- TASK LIST -----",  # help-приветствие
     " Описание работы команд: ",
     "add - добавить новую задачу в конец списка",
+    "remove - удалить задачу из списка по номеру",
     "exit - завершить работу программы\n", sep='\n')
 
 # Реализация меню
@@ -29,6 +49,8 @@ while True:
     match command:
         case "add":
             add(tasks)
+        case "remove":
+            remove(tasks)
         case "exit":
             end()
         case _:
